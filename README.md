@@ -1,43 +1,30 @@
 # Music Downloader
 
-A static web frontend plus a Node.js/FFmpeg API for converting audio that the user owns or is explicitly permitted to download and convert.
+A static, browser-based tool for converting audio files the user owns or is explicitly permitted to convert into car-compatible MP3 files.
 
 ## Features
 - Paste many track titles, one per line. Duplicate titles are removed.
-- Match each title with a local audio/video source file.
-- Convert only after the corresponding **Download MP3** button is clicked.
-- Output: MP3, 44.1 kHz, stereo, 192 or 320 kbps.
-- Download converted files individually or as a ZIP archive.
-- Source search opens a search page only. It does not extract streams or bypass platform restrictions.
+- Match titles to local audio files selected from the device.
+- Each track has its own **Download MP3** action; conversion starts only when that action is clicked.
+- MP3 output: 44.1 kHz, stereo, 192 or 320 kbps.
+- Download each converted track or bundle completed tracks into a ZIP.
+- Audio conversion and ZIP creation happen in the browser. Selected audio files are not uploaded to a backend server.
+- Source search opens a YouTube search page only. It does not extract streams or bypass platform restrictions.
 
-Only upload audio you own or are explicitly allowed to convert and download.
+## Publish for free with GitHub Pages
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**, then save.
+4. Wait for GitHub Pages to publish the site. The expected URL is `https://refan-edli.github.io/music-downloader/`.
 
-## Publish the frontend on GitHub Pages
-In repository **Settings → Pages**, choose **Deploy from a branch**, select branch **main** and folder **/(root)**, then save. GitHub Pages serves the static files; it cannot run the Node.js API or FFmpeg.
+GitHub Pages serves the static website; no Render service, backend URL, credit card, or paid hosting plan is needed for the browser-based workflow.
 
-## Deploy the backend
-The backend requires Node.js 20+ and FFmpeg. The included Dockerfile installs FFmpeg. The Render Blueprint file is a deployment starting point.
+## Browser conversion notes
+- The browser must support decoding the selected audio format. MP3, WAV, and common AAC/M4A files are generally supported; FLAC/OGG support varies by browser and device.
+- The current safety limits are 40 MB and 15 minutes per source file to reduce memory pressure on phones.
+- Initial use loads the LAME MP3 encoder and JSZip libraries from jsDelivr. Internet access is needed to load these libraries.
+- iPhone memory and processing limits may make long or large files slower. If a format cannot be decoded by the browser, use a supported audio format.
+- The encoder and ZIP library are open-source browser libraries; the hosting and conversion workflow does not require a paid service.
 
-1. Create a new Blueprint or Docker Web Service on a hosting provider from this repository.
-2. Deploy with the included Dockerfile.
-3. Verify that `/api/health` returns `{"ok":true,"service":"music-downloader"}`.
-4. Copy the service base URL into **Alamat backend** on the website and press **Simpan**.
-5. If the host requires an origin allowlist, set `FRONTEND_ORIGIN` to the exact GitHub Pages origin.
-
-A hosting provider account and deployment authorization are required. This repository cannot create an external hosting account or deploy a service into it automatically.
-
-## Local backend test
-Requirements: Node.js 20+ and FFmpeg available on PATH.
-
-```sh
-npm install
-npm start
-```
-
-Check `http://localhost:3000/api/health`. Serve the repository root with a static file server, open the page, set backend URL to `http://localhost:3000`, and save.
-
-## Limits
-- Maximum upload size: 200 MB per file.
-- Converted files are held temporarily in backend memory storage and expire after six hours. A host restart may clear them.
-- GitHub Pages serves only the frontend.
-- No YouTube/TikTok ripping, DRM bypass, or access-control circumvention is implemented.
+## Permissions
+Only use audio files you own or are explicitly allowed to convert and download. No YouTube/TikTok ripping, DRM bypass, or access-control circumvention is implemented.
