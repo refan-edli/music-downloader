@@ -9,7 +9,9 @@ A static, browser-based tool for converting audio files the user owns or is expl
 - MP3 output: 44.1 kHz, stereo, 192 or 320 kbps.
 - Download each converted track or bundle completed tracks into a ZIP.
 - Audio conversion and ZIP creation happen in the browser. Selected audio files are not uploaded to a backend server.
-- Source search opens a YouTube search page only. It does not extract streams or bypass platform restrictions.
+- After the user pauses typing, the page automatically searches Wikimedia Commons for exact-title audio files with recognized CC BY, CC BY-SA, CC0, or public-domain metadata.
+- Each matching source includes a link to its source/licence page; the track is fetched and converted only after its own download button is clicked.
+- Commons is a limited catalogue. Commercial songs may not be available; the app does not rip YouTube/TikTok or bypass platform restrictions.
 
 ## Publish for free with GitHub Pages
 1. Open repository **Settings → Pages**.
@@ -27,4 +29,4 @@ GitHub Pages serves the static website; no Render service, backend URL, credit c
 - The encoder and ZIP library are open-source browser libraries; the hosting and conversion workflow does not require a paid service.
 
 ## Permissions
-Only use audio files you own or are explicitly allowed to convert and download. No YouTube/TikTok ripping, DRM bypass, or access-control circumvention is implemented.
+Check the source page and its licence/attribution requirements before use. Automated filtering relies on the metadata provided by Wikimedia Commons and cannot independently verify the uploader's rights. Only download and use audio you are permitted to use. No YouTube/TikTok ripping, DRM bypass, or access-control circumvention is implemented.
