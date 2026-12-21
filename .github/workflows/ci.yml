@@ -1,0 +1,50 @@
+name: Music Downloader CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: npm install
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check server.js
+      - name: Test health, MP3 conversion, download and ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm start > /tmp/music-downloader.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/api/health >/tmp/health.json; then break; fi
+            sleep 1
+          done
+          grep -q '"ok":true' /tmp/health.json
+          ffmpeg -hide_banner -loglevel error -f lavfi -i sine=frequency=440:duration=2 -ar 44100 -ac 2 /tmp/sample.wav
+          curl -fsS -F 'audio=@/tmp/sample.wav' -F 'quality=192' -F 'title=CI Sample' http://127.0.0.1:3000/api/convert >/tmp/result.json
+          ID=$(node -p "JSON.parse(require('fs').readFileSync('/tmp/result.json','utf8')).id")
+          test -n "$ID"
+          curl -fsS "http://127.0.0.1:3000/api/download/$ID" -o /tmp/result.mp3
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,bit_rate -of default=noprint_wrappers=1 /tmp/result.mp3 | tee /tmp/probe.txt
+          grep -q 'codec_name=mp3' /tmp/probe.txt
+          grep -q 'sample_rate=44100' /tmp/probe.txt
+          grep -q 'channels=2' /tmp/probe.txt
+          curl -fsS -H 'Content-Type: application/json' -d "{\"ids\":[\"$ID\"]}" http://127.0.0.1:3000/api/zip -o /tmp/result.zip
+          unzip -t /tmp/result.zip
