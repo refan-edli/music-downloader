@@ -61,3 +61,5 @@ footer{display:flex;justify-content:space-between;padding:22px 2px 30px;color:#7
 .track{flex-wrap:wrap}
 .track-progress{display:block;flex:1 0 calc(100% - 39px);width:calc(100% - 39px);height:5px;margin:0 0 0 39px;accent-color:var(--accent2)}
 .track-progress[hidden]{display:none}
+
+.source-link{display:inline-block;margin-top:5px;color:#a9e4d0;font-size:10px;text-decoration:underline;text-underline-offset:2px}
