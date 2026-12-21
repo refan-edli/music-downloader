@@ -1,57 +1,11 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10131c">
-  <meta name="description" content="Music Downloader — siapkan audio milik sendiri atau yang diizinkan untuk diunduh.">
-  <title>Music Downloader</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="Music Downloader home"><span class="brand-mark">M</span><span>Music<span class="brand-light"> Downloader</span></span></a>
-      <span class="privacy-pill"><i></i> Audio berizin</span>
-    </header>
-    <section class="hero">
-      <div class="eyebrow">YOUR MUSIC, READY TO GO</div>
-      <h1>Siapkan musik<br><span>untuk perjalanan.</span></h1>
-      <p>Konversi file audio milikmu atau audio yang memang diizinkan untuk diunduh menjadi MP3 yang kompatibel dengan pemutar mobil.</p>
-    </section>
-    <section class="workspace" aria-labelledby="input-title">
-      <div class="section-heading">
-        <div><div class="step">01 / DAFTAR LAGU</div><h2 id="input-title">Masukkan judul lagu</h2></div>
-        <span class="muted">Satu judul per baris</span>
-      </div>
-      <textarea id="song-input" placeholder="Cruel Summer&#10;Lowkey&#10;Daisies" spellcheck="false"></textarea>
-      <div class="input-footer"><span id="song-count">0 lagu</span><button id="build-list" class="button button-primary">Buat daftar <span>→</span></button></div>
-    </section>
-    <section class="workspace upload-workspace" aria-labelledby="upload-title">
-      <div class="section-heading">
-        <div><div class="step">02 / FILE AUDIO</div><h2 id="upload-title">Tambahkan file sumber</h2></div>
-        <span class="muted">MP3, WAV, M4A, FLAC, OGG</span>
-      </div>
-      <label class="dropzone" for="audio-files">
-        <span class="upload-icon">↑</span>
-        <strong>Pilih file audio</strong>
-        <span>File yang kamu miliki atau punya izin untuk dikonversi</span>
-        <input id="audio-files" type="file" accept="audio/*,.flac,.ogg" multiple>
-      </label>
-      <div id="file-summary" class="file-summary">Belum ada file dipilih.</div>
-    </section>
-    <section class="workspace results-workspace" aria-labelledby="results-title">
-      <div class="section-heading results-heading">
-        <div><div class="step">03 / HASIL</div><h2 id="results-title">Daftar unduhan</h2></div>
-        <label class="quality-control">Kualitas
-          <select id="quality"><option value="192">192 kbps</option><option value="320">320 kbps</option></select>
-        </label>
-      </div>
-      <div id="track-list" class="track-list"><div class="empty-state">Daftar lagu akan muncul di sini.</div></div>
-      <p class="notice">Setiap tombol mengonversi file sumber yang cocok untuk lagu tersebut. Website ini tidak mengambil atau membypass unduhan dari YouTube/TikTok.</p>
-    </section>
-    <footer><span>Music Downloader</span><span>MP3 · 44.1 kHz · Stereo</span></footer>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131c"><meta name="description" content="Music Downloader — siapkan audio milik sendiri atau yang diizinkan untuk diunduh."><title>Music Downloader</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="shell">
+<header class="topbar"><a class="brand" href="./" aria-label="Music Downloader home"><span class="brand-mark">M</span><span>Music<span class="brand-light"> Downloader</span></span></a><span class="privacy-pill"><i></i> Audio berizin</span></header>
+<section class="hero"><div class="eyebrow">YOUR MUSIC, READY TO GO</div><h1>Siapkan musik<br><span>untuk perjalanan.</span></h1><p>Konversi file audio milikmu atau audio yang memang diizinkan untuk diunduh menjadi MP3 yang kompatibel dengan pemutar mobil.</p></section>
+<section class="workspace" aria-labelledby="input-title"><div class="section-heading"><div><div class="step">01 / DAFTAR LAGU</div><h2 id="input-title">Masukkan judul lagu</h2></div><span class="muted">Satu judul per baris</span></div><textarea id="song-input" placeholder="Cruel Summer&#10;Lowkey&#10;Daisies" spellcheck="false"></textarea><div class="input-footer"><span id="song-count">0 lagu</span><button id="build-list" class="button button-primary">Buat daftar <span>→</span></button></div></section>
+<section class="workspace upload-workspace" aria-labelledby="upload-title"><div class="section-heading"><div><div class="step">02 / FILE AUDIO</div><h2 id="upload-title">Tambahkan file sumber</h2></div><span class="muted">MP3, WAV, M4A, FLAC, OGG</span></div><label class="dropzone" for="audio-files"><span class="upload-icon">↑</span><strong>Pilih file audio</strong><span>File yang kamu miliki atau punya izin untuk dikonversi</span><input id="audio-files" type="file" accept="audio/*,.flac,.ogg,.opus,.mp4,.mov,.webm" multiple></label><div id="file-summary" class="file-summary">Belum ada file dipilih.</div></section>
+<section class="workspace results-workspace" aria-labelledby="results-title"><div class="section-heading results-heading"><div><div class="step">03 / HASIL</div><h2 id="results-title">Daftar unduhan</h2></div><label class="quality-control">Kualitas<select id="quality"><option value="192">192 kbps</option><option value="320">320 kbps</option></select></label></div><div id="track-list" class="track-list"><div class="empty-state">Daftar lagu akan muncul di sini.</div></div><div class="bulk-actions"><button id="download-zip" class="button button-secondary" disabled>Unduh semua hasil (ZIP)</button><span id="zip-status" class="muted" aria-live="polite"></span></div><p class="notice">Pencarian hanya membuka halaman pencarian sumber. Unduhan dan konversi dilakukan dari file milikmu atau sumber yang secara eksplisit mengizinkan pengunduhan. Website ini tidak mengambil atau membypass unduhan dari YouTube/TikTok.</p></section>
+<section class="backend-config" aria-label="Pengaturan backend"><label for="backend-url">Alamat backend</label><div class="backend-row"><input id="backend-url" type="url" inputmode="url" placeholder="https://nama-layanan.onrender.com"><button id="save-backend" class="button button-secondary">Simpan</button></div><p id="backend-status" class="muted" aria-live="polite">Backend belum diverifikasi. Masukkan alamat backend setelah layanan dipasang.</p></section>
+<footer><span>Music Downloader</span><span>MP3 · 44.1 kHz · Stereo</span></footer></main><script src="app.js"></script></body></html>
