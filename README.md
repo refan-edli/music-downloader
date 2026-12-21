@@ -9,9 +9,9 @@ A static, browser-based tool for converting audio files the user owns or is expl
 - MP3 output: 44.1 kHz, stereo, 192 or 320 kbps.
 - Download each converted track or bundle completed tracks into a ZIP.
 - Audio conversion and ZIP creation happen in the browser. Selected audio files are not uploaded to a backend server.
-- After the user pauses typing, the page automatically searches Wikimedia Commons for exact-title audio files with recognized CC BY, CC BY-SA, CC0, or public-domain metadata.
+- Each track displays a YouTube search link generated from its title. It opens YouTube search results; it is not a direct audio download URL.\n- After the user pauses typing, the page automatically searches Wikimedia Commons for exact-title audio files with recognized CC BY, CC BY-SA, CC0, or public-domain metadata.
 - Each matching source includes a link to its source/licence page; the track is fetched and converted only after its own download button is clicked.
-- Commons is a limited catalogue. Commercial songs may not be available; the app does not rip YouTube/TikTok or bypass platform restrictions.
+- Commons is a limited catalogue. Commercial songs may not be available; YouTube links are search links only. The app does not rip YouTube/TikTok or bypass platform restrictions.
 
 ## Publish for free with GitHub Pages
 1. Open repository **Settings → Pages**.
