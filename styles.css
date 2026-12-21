@@ -57,3 +57,7 @@ footer{display:flex;justify-content:space-between;padding:22px 2px 30px;color:#7
 .search-button{font-size:10px;padding:8px 9px;white-space:nowrap;background:#202a38;color:#c4d0df;border:1px solid #354456;border-radius:8px;cursor:pointer}
 .search-button:hover,.button-secondary:hover{border-color:#70879b}
 @media(max-width:560px){.search-button{display:none}.bulk-actions{align-items:flex-start}.backend-row{flex-direction:column}.backend-row .button{align-self:flex-end}}
+
+.track{flex-wrap:wrap}
+.track-progress{display:block;flex:1 0 calc(100% - 39px);width:calc(100% - 39px);height:5px;margin:0 0 0 39px;accent-color:var(--accent2)}
+.track-progress[hidden]{display:none}
