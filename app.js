@@ -1,0 +1,20 @@
+const input=document.querySelector("#song-input");
+const count=document.querySelector("#song-count");
+const fileInput=document.querySelector("#audio-files");
+const fileSummary=document.querySelector("#file-summary");
+const list=document.querySelector("#track-list");
+const quality=document.querySelector("#quality");
+let tracks=[];
+let sourceFiles=[];
+
+function cleanTitle(value){return value.trim().replace(/\\s+/g," ")}
+function key(value){return cleanTitle(value).toLocaleLowerCase("id").replace(/\\.(mp3|wav|m4a|flac|ogg)$/i,"").replace(/[^a-z0-9]+/g,"")}
+function formatSize(bytes){if(!Number.isFinite(bytes))return "";const units=["B","KB","MB","GB"];let n=bytes,i=0;while(n>=1024&&i<units.length-1){n/=1024;i++}return n.toFixed(i?1:0)+" "+units[i]}
+function updateCount(){const n=input.value.split(/\\r?\\n/).map(cleanTitle).filter(Boolean).length;count.textContent=n+" lagu"}
+input.addEventListener("input",updateCount);
+fileInput.addEventListener("change",()=>{sourceFiles=[...fileInput.files];fileSummary.textContent=sourceFiles.length?sourceFiles.length+" file dipilih · "+formatSize(sourceFiles.reduce((n,f)=>n+f.size,0)):"Belum ada file dipilih.";render()});
+document.querySelector("#build-list").addEventListener("click",()=>{const titles=input.value.split(/\\r?\\n/).map(cleanTitle).filter(Boolean);const seen=new Set();tracks=titles.filter(t=>{const k=key(t);if(seen.has(k))return false;seen.add(k);return true}).map(title=>({title,status:"",busy:false}));render()});
+function findFile(title){return sourceFiles.find(f=>key(f.name)===key(title))||sourceFiles.find(f=>key(f.name).includes(key(title))||key(title).includes(key(f.name)))}
+function render(){if(!tracks.length){list.innerHTML='<div class="empty-state">Daftar lagu akan muncul di sini.</div>';return}list.replaceChildren();tracks.forEach((track,index)=>{const file=findFile(track.title);const row=document.createElement("div");row.className="track";const number=document.createElement("span");number.className="track-number";number.textContent=String(index+1).padStart(2,"0");const info=document.createElement("div");info.className="track-info";const title=document.createElement("div");title.className="track-title";title.textContent=track.title;const meta=document.createElement("div");meta.className="track-meta";meta.textContent=file?file.name+" · "+formatSize(file.size):"File sumber belum cocok";info.append(title,meta);const status=document.createElement("span");status.className="track-status";status.textContent=track.status;const button=document.createElement("button");button.className="download-button";button.textContent=track.busy?"Memproses…":"Download MP3";button.disabled=!file||track.busy;button.addEventListener("click",()=>convertTrack(index,file));row.append(number,info,status,button);list.append(row)})}
+async function convertTrack(index,file){const track=tracks[index];track.busy=true;track.status="Mengonversi audio…";render();const data=new FormData();data.append("audio",file);data.append("quality",quality.value);try{const response=await fetch("/api/convert",{method:"POST",body:data});if(!response.ok){let message="Konversi gagal ("+response.status+")";try{const result=await response.json();if(result.error)message=result.error}catch{}throw new Error(message)}const blob=await response.blob();if(!blob.size)throw new Error("Server mengembalikan file kosong.");const url=URL.createObjectURL(blob);const anchor=document.createElement("a");anchor.href=url;anchor.download=track.title.replace(/[\\\\/:*?"<>|]/g,"_")+".mp3";document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);track.status="Selesai · "+formatSize(blob.size)}catch(error){track.status=error.message==="Failed to fetch"?"Backend belum tersedia":error.message}finally{track.busy=false;render()}}
+updateCount();render();
